@@ -1,0 +1,86 @@
+@model MoviesMVC_MIST450.Models.RecommendationViewModel
+
+@{
+    ViewData["Title"] = "Your Movie Recommendations";
+}
+
+<div class="container mt-5">
+    <div class="text-center mb-4">
+        <h1>Your Movie Recommendations</h1>
+        <h4 class="text-muted">Live Forecast for @Model.SelectedCity</h4>
+    </div>
+
+    <div class="card shadow p-4 mb-4">
+        <h3>Weather Forecast</h3>
+        <div class="row">
+            <div class="col-md-6">
+                <p><strong>City:</strong> @Model.Weather.City</p>
+                <p><strong>Temperature:</strong> @Model.Weather.Temperature °@Model.Weather.TemperatureUnit</p>
+                <p><strong>Weather Conditions:</strong> @Model.Weather.WeatherCondition</p>
+            </div>
+            <div class="col-md-6">
+                <p>
+                    <strong>Precipitation Probability:</strong>
+                    @(Model.Weather.PrecipitationProbability.HasValue ? $"{Model.Weather.PrecipitationProbability}%" : "Unavailable")
+                </p>
+                <p><strong>Wind Speed:</strong> @Model.Weather.WindSpeed @Model.Weather.WindSpeedUnit</p>
+                <p><strong>Forecast Date:</strong> @Model.Weather.ForecastDate.ToShortDateString()</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow p-4 mb-4">
+        <h3>Recommended Genres for This Weather</h3>
+        @if (Model.RecommendedGenres.Any())
+        {
+            <div class="d-flex flex-wrap gap-2">
+                @foreach (var genre in Model.RecommendedGenres)
+                {
+                    <span class="badge bg-primary fs-6">@genre</span>
+                }
+            </div>
+        }
+        else
+        {
+            <p>No recommended genres were found.</p>
+        }
+    </div>
+
+    <div class="card shadow p-4 mb-4">
+        <h3>Recommended Movies to Watch</h3>
+        @if (Model.RecommendedMovies.Any())
+        {
+            <div class="row">
+                @foreach (var movie in Model.RecommendedMovies)
+                {
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100 border-secondary">
+                            <div class="card-body">
+                                <h5 class="card-title">@movie.Title</h5>
+                                <h6 class="card-subtitle mb-2 text-muted">@movie.Director (@movie.ReleaseDate.Year)</h6>
+                                <span class="badge bg-info text-dark mb-2">@movie.Genre</span>
+                                <span class="badge bg-dark mb-2">@movie.StreamingPlatform</span>
+                            </div>
+                            <div class="card-footer text-muted">
+                                Runtime: @movie.RuntimeMinutes mins
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <p>No movies were found for the recommended genres. Try adding more movies to the catalog!</p>
+        }
+    </div>
+
+    <div class="text-center mb-5">
+        <a asp-controller="Recommendation" asp-action="Index" class="btn btn-primary">
+            Search Another City
+        </a>
+        <a asp-controller="Movie" asp-action="Index" class="btn btn-outline-secondary ms-2">
+            Manage Movie Catalog
+        </a>
+    </div>
+</div>

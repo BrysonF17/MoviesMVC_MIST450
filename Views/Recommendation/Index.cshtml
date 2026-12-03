@@ -1,0 +1,30 @@
+@{
+    ViewData["Title"] = "Weather-Based Movie Recommendations";
+}
+
+<div class="container mt-5">
+    <div class="text-center">
+        <h1>Weather-Based Movie Recommendations</h1>
+        <p class="lead">
+            Enter a U.S. city to get movie recommendations tailored to the current forecast!
+        </p>
+    </div>
+
+    <div class="row justify-content-center mt-4">
+        <div class="col-md-6">
+            <div class="card shadow p-4">
+                <form asp-controller="Recommendation" asp-action="Results" method="post">
+                    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+                    <div class="mb-3">
+                        <label for="city" class="form-label">Enter a City</label>
+                        <input type="text" id="city" name="city" class="form-control" placeholder="Example: Morgantown, WV or Washington, DC" required />
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        Get Movie Recommendations
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

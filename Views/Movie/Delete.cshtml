@@ -1,0 +1,76 @@
+@model Movie
+
+
+<div class="container card px-5 shadow-lg mx-auto">
+    <h1 class="text-center">Delete Movie</h1>
+
+    <form asp-action="Delete" method="post">
+
+        <input type="hidden" asp-for="MovieId" />
+
+
+        <div class="row mb-3">
+            <label asp-for="Title" class="col-sm-2 col-form-label">Title</label>
+
+            <div class="col-sm-10">
+                <input asp-for="Title" disabled class="form-control" />
+            </div>
+        </div>
+
+    <div class="row mb-3">
+            <label asp-for="Director" class="col-sm-2 col-form-label">Director</label>
+
+            <div class="col-sm-10">
+                <input asp-for="Director" disabled class="form-control" />
+            </div>
+        </div>
+
+    <div class="row mb-3">
+            <label asp-for="Rating" class="col-sm-2 col-form-label">Rating</label>
+
+            <div class="col-sm-10">
+                <input asp-for="Rating" disabled class="form-control" />
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <label asp-for="Genre" class="col-sm-2 col-form-label">Genre</label>
+
+            <div class="col-sm-10">
+                <input asp-for="Genre" disabled class="form-control" />
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <label asp-for="RuntimeMinutes" class="col-sm-2 col-form-label">Runtime (minutes)</label>
+
+            <div class="col-sm-10">
+                <input asp-for="RuntimeMinutes" disabled class="form-control" />
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <label asp-for="StreamingPlatform" class="col-sm-2 col-form-label">Streaming Platform</label>
+
+            <div class="col-sm-10">
+                <input asp-for="StreamingPlatform" disabled class="form-control" />
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <label asp-for="ReleaseDate" class="col-sm-2 col-form-label">Release Date</label>
+
+            <div class="col-sm-10">
+                <input asp-for="ReleaseDate" disabled class="form-control" />
+            </div>
+        </div>
+
+
+        <div class="row mb-3">
+            <div class="d-flex gap-3">
+                <button type="submit" class="btn btn-outline-danger flex-fill">Delete Movie</button>
+
+                <a asp-controller = "Movie" asp-action = "Index" class="btn btn-outline-secondary flex-fill">Cancel</a>
+            </div>
+    </form>
+</div>

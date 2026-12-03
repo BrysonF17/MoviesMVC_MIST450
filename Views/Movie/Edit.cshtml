@@ -1,0 +1,76 @@
+@model Movie
+
+
+<div class="container card px-5 shadow-lg mx-auto">
+    <h1 class="text-center">Edit Movie</h1>
+
+    <form asp-action="Edit">
+
+        <input type="hidden" asp-for="MovieId" />
+
+
+        <div class="row mb-3">
+            <label asp-for="Title" class="col-sm-2 col-form-label">Title</label>
+
+            <div class="col-sm-10">
+                <input asp-for="Title" class="form-control" />
+            </div>
+        </div>
+
+    <div class="row mb-3">
+            <label asp-for="Director" class="col-sm-2 col-form-label">Director</label>
+
+            <div class="col-sm-10">
+                <input asp-for="Director" class="form-control" />
+            </div>
+        </div>
+
+    <div class="row mb-3">
+            <label asp-for="Rating" class="col-sm-2 col-form-label">Rating</label>
+
+            <div class="col-sm-10">
+                <input asp-for="Rating" class="form-control" />
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <label asp-for="Genre" class="col-sm-2 col-form-label">Genre</label>
+
+            <div class="col-sm-10">
+                <input asp-for="Genre" class="form-control" />
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <label asp-for="RuntimeMinutes" class="col-sm-2 col-form-label">Runtime (minutes)</label>
+
+            <div class="col-sm-10">
+                <input asp-for="RuntimeMinutes" class="form-control" />
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <label asp-for="StreamingPlatform" class="col-sm-2 col-form-label">Streaming Platform</label>
+
+            <div class="col-sm-10">
+                <input asp-for="StreamingPlatform" class="form-control" />
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <label asp-for="ReleaseDate" class="col-sm-2 col-form-label">Release Date</label>
+
+            <div class="col-sm-10">
+                <input asp-for="ReleaseDate" class="form-control" />
+            </div>
+        </div>
+
+
+        <div class="row mb-3">
+            <div class="col-sm-10 offset-sm-2">
+                <button type="submit" class="btn btn-outline-success w-100">Save Changes</button>
+            </div>
+    </form>
+</div>
+
+
